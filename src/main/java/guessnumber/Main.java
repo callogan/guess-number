@@ -1,24 +1,11 @@
 package main.java.guessnumber;
 
 import main.java.guessnumber.controllers.GameManager;
-import main.java.guessnumber.interfaces.GuessEvaluator;
-import main.java.guessnumber.interfaces.GuessStrategy;
-import main.java.guessnumber.interfaces.HintListener;
-import main.java.guessnumber.interfaces.NumberGenerator;
-import main.java.guessnumber.interfaces.Player;
+import main.java.guessnumber.interfaces.*;
 import main.java.guessnumber.models.GameRules;
 import main.java.guessnumber.models.PlayerName;
 import main.java.guessnumber.models.RoundOutcome;
-import main.java.guessnumber.services.AiPlayer;
-import main.java.guessnumber.services.BinarySearchStrategy;
-import main.java.guessnumber.services.ComparingGuessEvaluator;
-import main.java.guessnumber.services.ConsoleGameDisplay;
-import main.java.guessnumber.services.ConstantNumberGenerator;
-import main.java.guessnumber.services.FibonacciNumberGenerator;
-import main.java.guessnumber.services.HumanPlayer;
-import main.java.guessnumber.services.LinearSearchStrategy;
-import main.java.guessnumber.services.RandomGuessStrategy;
-import main.java.guessnumber.services.RandomNumberGenerator;
+import main.java.guessnumber.services.*;
 
 /**
  * Корінь композиції. Єдине місце, де обираються конкретні класи.
@@ -99,7 +86,17 @@ public final class Main {
         console.showPrompt("Ваше ім'я: ");
         String rawName = console.readLine();
         String name = rawName == null || rawName.isBlank() ? "Гравець" : rawName.trim();
-        Player player = new HumanPlayer(console, console, rules.min(), rules.max());
+
+//        GuessPrompt prompt = new StandardGuessPrompt();
+        // Додаємо StandardGuessPrompt
+        Player player = new HumanPlayer(
+                console,
+                console,
+                new StandardGuessPrompt(), // <-- Новий аргумент
+                rules.min(),
+                rules.max()
+        );
+
         return new GameManager(
                 new RandomNumberGenerator(rules.min(), rules.max()),
                 player,

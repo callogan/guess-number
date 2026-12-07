@@ -1,4 +1,4 @@
-package ua.guessnumber.service;
+package test.java.guessnumber;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -32,9 +32,7 @@ class HumanPlayerTest {
     void skipsInvalidInputAndReturnsFirstValidGuess() {
         UserInput input = inputOf("abc", "200", "42");
         RecordingPrompter prompter = new RecordingPrompter();
-
-
-        HumanPlayer player = new HumanPlayer(input, prompter, 1, 100);
+        HumanPlayer player = new HumanPlayer(input, prompter, (min, max) -> "Введіть число: ", 1, 100);
 
         int guess = player.makeGuess();
 
