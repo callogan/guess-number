@@ -1,20 +1,20 @@
-package ua.guessnumber.controller;
+package test.java.guessnumber;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import main.java.guessnumber.controllers.GameManager;
 import org.junit.jupiter.api.Test;
-import ua.guessnumber.interfaces.GameView;
-import ua.guessnumber.interfaces.HintListener;
-import ua.guessnumber.interfaces.InputPrompter;
-import ua.guessnumber.interfaces.NumberGenerator;
-import ua.guessnumber.interfaces.Player;
-import ua.guessnumber.model.GameResult;
-import ua.guessnumber.model.GameRules;
-import ua.guessnumber.model.Hint;
-import ua.guessnumber.model.PlayerName;
-import ua.guessnumber.model.RoundOutcome;
-import ua.guessnumber.service.ComparingGuessEvaluator;
-import ua.guessnumber.service.ConstantNumberGenerator;
+import main.java.guessnumber.interfaces.GameView;
+import main.java.guessnumber.interfaces.HintListener;
+import main.java.guessnumber.interfaces.NumberGenerator;
+import main.java.guessnumber.interfaces.Player;
+import main.java.guessnumber.models.GameResult;
+import main.java.guessnumber.models.GameRules;
+import main.java.guessnumber.models.Hint;
+import main.java.guessnumber.models.PlayerName;
+import main.java.guessnumber.models.RoundOutcome;
+import main.java.guessnumber.services.ComparingGuessEvaluator;
+import main.java.guessnumber.services.ConstantNumberGenerator;
 
 class GameManagerTest {
 

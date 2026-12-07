@@ -7,9 +7,11 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
 import java.util.List;
+
+import main.java.guessnumber.services.HumanPlayer;
 import org.junit.jupiter.api.Test;
-import ua.guessnumber.interfaces.InputPrompter;
-import ua.guessnumber.interfaces.UserInput;
+import main.java.guessnumber.interfaces.InputPrompter;
+import main.java.guessnumber.interfaces.UserInput;
 
 class HumanPlayerTest {
 
@@ -30,6 +32,8 @@ class HumanPlayerTest {
     void skipsInvalidInputAndReturnsFirstValidGuess() {
         UserInput input = inputOf("abc", "200", "42");
         RecordingPrompter prompter = new RecordingPrompter();
+
+
         HumanPlayer player = new HumanPlayer(input, prompter, 1, 100);
 
         int guess = player.makeGuess();
